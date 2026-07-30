@@ -1,0 +1,143 @@
+.login-container {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: transparent;
+    padding: 15px;
+    box-sizing: border-box;
+    
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px 30px;
+    width: 100%;
+    display: flex;
+    max-width: 450px;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+.vertical-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.Logo {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+h1 {
+    color: #000000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+::ng-deep .custom-input .mdc-text-field--outlined {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border-radius: 12px;
+}
+
+::ng-deep .custom-input .cmd-floating-label {
+    color: #002d55 !important;
+    font-weight: 500;
+}
+
+::ng-deep .custom-input .mdc-text-field--outlined .mdc-text-field--outlined-abode {
+    transform: translateY(-35px) scale(0.85) !important;
+}
+
+::ng-deep .custom-input .mdc-notched-outline__leading,
+::ng-deep .custom-input .mdc-notched-outline__notch,
+::ng-deep .custom-input .mdc-notched-outline__trailing {
+    border-color: rgba(0,45,85,0.3) !important ;
+    border-width: 1px !important;
+}
+
+::ng-deep .custom-input.mat-form-field-focused .mdc-notched-outline__leading,
+::ng-deep .custom-input.mat-form-field-focused .mdc-notched-outline__notch,
+::ng-deep .custom-input.mat-form-field-focused .mdc-notched-outline__trailing {
+    border-color: #005a8d !important;
+    border-width: 2px;
+}
+
+.btn-login {
+    background-color: #005a8d !important;
+    color: white !important;
+    width: 100%;
+    border-radius: 30px !important;
+    padding: 25px !important;
+    font-size: 1.1rem;
+    margin-top: 25px;
+    text-transform: none;
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 25px;
+    color: #002d55;
+    font-size: 0.9rem;
+    gap:10px;
+    text-align: center;
+}
+
+.links-registro {
+    color: #005a8d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url(/Logo_sin_fondo.png) !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.custom-input {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 20px;
+    }
+    h1 {
+        font-size: 1.7rem;
+        margin-bottom: 20px;
+    }
+}

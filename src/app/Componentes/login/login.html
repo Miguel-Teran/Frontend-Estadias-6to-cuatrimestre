@@ -1,0 +1,29 @@
+<div class="login-container"> 
+    <div class="login-card">
+        <img src="Logo.png" alt="Logo vission" class="Logo">
+        
+        <h1>Iniciar Sesión</h1>
+       
+        <form #loginform="ngForm" class="vertical-form" (ngSubmit)="loginform.form.valid && onLogin()">
+            
+            <mat-form-field appearance="outline" class="full-width custom-input">
+                <mat-label>Email </mat-label>
+                <input matInput [(ngModel)]="credenciales.usuCorreo" name="usuCorreo" required>
+                <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width custom-input">
+                <mat-label>Contraseña</mat-label>
+                <input matInput type="password" [(ngModel)]="credenciales.usuPassword" name="usuPassword" required>
+                <mat-icon matSuffix>password</mat-icon>
+            </mat-form-field>
+            
+            <button type="submit" mat-raised-button class="btn-login">Inicio de Sesión</button>                
+            
+            <div class="links">
+                <p>"¿No tiene una cuenta?" <a routerLink="/registro" class="link-registro">                               
+                    Registrarme </a></p>
+            </div>
+        </form>
+    </div>
+</div>

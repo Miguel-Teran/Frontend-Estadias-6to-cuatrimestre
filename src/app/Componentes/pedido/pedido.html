@@ -1,0 +1,146 @@
+<mat-toolbar class="navbar-superior">
+    <button mat-icon-button routerLink="/menu" aria-label="Regresar">
+        <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <img src="Logo.png" alt="Logo vission" class="Logo"> 
+
+    <button mat-icon-button aria-label="users">
+        <mat-icon>person</mat-icon>
+        <h1>{{usunombre}}</h1>
+    </button>
+</mat-toolbar>
+
+<div class="container-pedido">
+    <div class="pregunta-header">
+        <h1>¿Que pedido quieres hacer hoy?</h1>
+    </div>
+
+    <div class="dashboard-grid">
+        <mat-accordion multi="false">
+
+            <!--Lona-->
+            <mat-expansion-panel class="glass-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="panel-content">
+                        <mat-icon class="card-icon">aspect_ratio</mat-icon>
+                        <span>Banner / Lona</span>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+
+                <div class="esp-form">
+                    <h4>Especificaciones</h4>
+
+                    <div class="form-row">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Ancho</mat-label>
+                            <input matInput type="number" placeholder="ej. 1.5" min="0.1">
+                        </mat-form-field>
+                        <mat-form-field appearance="outline">
+                            <mat-label>Largo</mat-label>
+                            <input matInput type="number" placeholder="ej. 2.0" min="0.1">
+                        </mat-form-field>
+                    </div>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Acabado</mat-label>
+                        <mat-select>
+                            <mat-option value="bastilla">Con bastilla</mat-option>
+                            <mat-option value="bas y oji">Con bastilla y ojillo</mat-option>
+                            <mat-option value="tensar">Para tensar</mat-option>
+                            <mat-option value="al ras">Alras</mat-option>
+                            <mat-option value="al ras y oji">Alras y ojillo</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <div class="diseño">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Diseño</mat-label>
+                            <input matInput [value]="nombrediseno" placeholder="Adjuntar diseño" readonly>
+                            <button mat-icon-button matSuffix type="button" (click)="disenoInput.click()" matTooltip="Cargar archivo">
+                                <mat-icon>cloud_upload</mat-icon>
+                            </button>
+                        </mat-form-field>
+                        <input #disenoInput type="file" accept="image/*,.pdf,.ai,.psd" style="display: none;" (change)="onDisenoSeleccionado($event)">
+
+                        <div *ngIf="previewUrl" class="preview-container">
+                            <img [src]="previewUrl" alt="Vista previa" class="preview-img">
+                            <button mat-icon-button color="warn" (click)="quitarDiseno()" type="button" class="remove-btn">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button mat-flat-button color="primary" class="agregar-btn" (click)="pedidoCrear()">
+                        Agregar al carrito
+                    </button>
+                </div>
+            </mat-expansion-panel>
+
+            <!--Rotulo-->
+            <mat-expansion-panel class="glass-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="panel-content">
+                        <mat-icon class="card-icon">storefront</mat-icon>
+                        <span>Rotulo</span>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+
+                <div class="esp-form">
+                    <h4>Detalles:</h4>
+
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Material</mat-label>
+                        <mat-select>
+                            <mat-option value="corte">Vinil de corte</mat-option>
+                            <mat-option value="impreso">Vinil impreso</mat-option>
+                            <mat-option value="micro">vinil microperforado</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <div class="form-row">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Ancho</mat-label>
+                            <input matInput type="number" placeholder="Ej: 120">
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Largo</mat-label>
+                            <input matInput type="number" placeholder="Ej: 80">
+                        </mat-form-field>
+                    </div>
+
+                   <button mat-flat-button color="primary" class="agregar-btn">
+                    Agregar al carrito
+                   </button> 
+                </div>
+            </mat-expansion-panel>
+            
+            <mat-expansion-panel class="glass-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="panel-content">
+                        <mat-icon class="card-icon">table_restaurant</mat-icon>
+                        <span>Stand</span>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel class="glass-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="panel-content">
+                        <mat-icon class="card-icon">featured_video</mat-icon>
+                        <span>Anuncio</span>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel class="glass-panel">
+                <mat-expansion-panel-header>
+                    <mat-panel-title class="panel-content">
+                        <mat-icon class="card-icon">layers</mat-icon>
+                        <span>Letra 3D</span>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+            </mat-expansion-panel>
+
+        </mat-accordion>
+    </div>
+</div>

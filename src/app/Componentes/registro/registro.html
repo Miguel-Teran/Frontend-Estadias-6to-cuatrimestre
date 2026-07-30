@@ -1,0 +1,50 @@
+<div class="registro-container">
+    <mat-card class="registro-card">
+
+        <img src="Logo.png" ngalt="Logo" class="logo-registro">
+
+        <h2>Crear cuenta</h2>
+
+        <form #registroForm="ngForm" (ngSubmit)="onRegistrar()" style="width: 100%;">
+
+            <mat-form-field appearance="outline">
+                <mat-label>Nombre Completo</mat-label>
+                <input matInput [(ngModel)]="newUsuario.nombre" name="nombre" required>
+                <mat-icon matSuffix>person</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Telefono</mat-label>
+                <input matInput [(ngModel)]="newUsuario.telefono" name="telefono" required>
+                <mat-icon matSuffix>phone</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>correo</mat-label>
+                <input matInput [(ngModel)]="newUsuario.correo" name="correo" required>
+                <mat-icon matSuffix>email</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>cotraseña</mat-label>
+                <input matInput [(ngModel)]="newUsuario.contrasena" name="contrasena" required>
+                <mat-icon matSuffix>password</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Dirección</mat-label>
+                <input matInput [(ngModel)]="newUsuario.direccion" name="direccion" required>
+                <mat-icon matSuffix>address</mat-icon>
+            </mat-form-field>
+
+            <button mat-raised-button class="btn-registro" type="submit">
+                Registrarme
+            </button>
+
+            <div class="footer-links">
+                <span>¿Ya tienes cuenta?</span>
+                <a routerLink="/Login">Iniciar Sesión</a>
+            </div>
+        </form>
+    </mat-card>
+</div>

@@ -1,0 +1,31 @@
+<mat-toolbar>
+    <img src="Logo.png" alt="Logo vission" class="Logo">
+</mat-toolbar>
+
+<div class="menu-container">
+    <div class="Welcome-header">
+        <h1>Bienvenido a vission, {{usunombre}}</h1>
+    </div>
+
+    <div class="dashboard-grid">
+        <mat-card class="glass-card" (click)="navegar('/pedido')">
+            <mat-icon class="card-icon">add_shopping_cart</mat-icon>
+            <mat-card-title>Nuevo pedido</mat-card-title>
+        </mat-card>
+
+        <mat-card class="glass-card">
+            <mat-icon class="card-icon">local_shipping</mat-icon>
+            <mat-card-title>Mis pedidos</mat-card-title>
+        </mat-card>
+
+        <mat-card class="glass-card">
+            <mat-icon class="card-icon">person</mat-icon>
+            <mat-card-title>Mis datos</mat-card-title>
+        </mat-card>
+
+        <mat-card class="glass-card exit-card" (click)="logout()">
+            <mat-icon class="card-icon">logout</mat-icon>
+            <mat-card-title>Cerrar Sesión</mat-card-title>
+        </mat-card>
+    </div>
+</div>

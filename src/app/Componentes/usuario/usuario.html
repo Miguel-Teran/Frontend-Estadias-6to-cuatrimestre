@@ -1,0 +1,97 @@
+<mat-card>
+  <h2>Gestor de usurios</h2>
+
+  <div class="form">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput [(ngModel)]="newUsuario.usuNombre">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Telefono</mat-label>
+      <input matInput [(ngModel)]="newUsuario.usuTelefono">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Correo</mat-label>
+      <input matInput [(ngModel)]="newUsuario.usuCorreo">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Contraseña</mat-label>
+      <input matInput [(ngModel)]="newUsuario.usuContrasena">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Direccion</mat-label>
+      <input matInput [(ngModel)]="newUsuario.usuDireccion">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Rol</mat-label>
+      <mat-select [(ngModel)]="newUsuario.usuRolId">
+        <mat-option [value]="1">Administrador</mat-option>
+        <mat-option [value]="2">Cliente</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="guardarUsuario()">
+      {{isEditing ? 'Actualizar' : 'Agregar'}}
+    </button>
+
+    <button mat-button *ngIf="isEditing" (click)="resetForm()">
+      Cancelar
+    </button>
+  </div>
+</mat-card>
+
+<mat-card>
+  <table mat-table [dataSource]="usuario" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef> Nombre </th>
+      <td mat-cell *matCellDef="let p"> {{p.nombre}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="telefono">
+      <th mat-header-cell *matHeaderCellDef>Telefono</th>
+      <td mat-cell *matCellDef="let p">{{p.telefono}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="correo">
+      <th mat-header-cell *matHeaderCellDef>Correo</th>
+      <td mat-cell *matCellDef="let p">{{p.correo}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="contrasena">
+      <th mat-header-cell *matHeaderCellDef>Contraseña</th>
+      <td mat-cell *matCellDef="let p">{{p.contrasena}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="direccion">
+      <th mat-header-cell *matHeaderCellDef>Direccion</th>
+      <td mat-cell *matCellDef="let p">{{p.direccion}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="rol">
+      <th mat-header-cell *matHeaderCellDef>Rol</th>
+      <td mat-cell *matCellDef="let p">{{p.rol.rolNombre}}</td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let p">
+        <button mat-button color="accent" (click)="editarUsuario(p)">
+          Editar
+        </button>
+        <button mat-button color="warn" (click)="eliminarUsuario(p.id)">
+          Eliminar
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</mat-card>
